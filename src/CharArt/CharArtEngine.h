@@ -10,6 +10,7 @@
 #include <memory>
 #include "ASCIICanvas.h"
 #include "Entity.h"
+#include "Snapshot.h"
 
 class CharArtEngine {
 public:
@@ -44,6 +45,12 @@ public:
     void deselectAll();
 
     void update();
+
+    [[nodiscard]] std::unique_ptr<Snapshot> createSnapshot() const {
+        return std::make_unique<Snapshot>(m_entities);
+    }
+
+    void restoreSnapshot(std::unique_ptr<Snapshot> snapshot);
 
 private:
     [[nodiscard]] std::vector<BoundingBox> mergeDirtyAreas() const;

@@ -2,7 +2,6 @@
 // Created by 26798 on 2025/9/22.
 //
 
-#include <iostream>
 #include "imgui.h"
 #include "imgui_internal.h"
 #include "CanvasWidget.h"
@@ -18,6 +17,7 @@ CanvasWidget::CanvasWidget() {
             int drawX = x / static_cast<int>(m_charSize);
             int drawY = y / static_cast<int>(m_charSize);
 
+            m_snapshotManager.saveSnapshot(m_engine.createSnapshot());
             m_currentPointType = PointType::NotContain;
             if (m_selectedEntity) {
                 m_currentPointType = m_selectedEntity->contain(drawX, drawY);
@@ -28,7 +28,9 @@ CanvasWidget::CanvasWidget() {
                     m_currentControlPointIndex = m_engine.backEntity()->controlPointIndex(drawX, drawY);
                     break;
                 case PointType::ControlPoint:
-                    m_currentControlPointIndex = m_selectedEntity->controlPointIndex(drawX, drawY);
+                    if (m_selectedEntity) {
+                        m_currentControlPointIndex = m_selectedEntity->controlPointIndex(drawX, drawY);
+                    }
                     break;
                 default:
                     break;
@@ -70,6 +72,10 @@ CanvasWidget::CanvasWidget() {
             int drawY = y / static_cast<int>(m_charSize);
             m_engine.deselectAll();
             m_selectedEntity = m_engine.select(drawX, drawY);
+        } else if (button == MouseButton::RIGHT) {
+            m_selectedEntity = nullptr;
+            m_engine.deselectAll();
+            m_snapshotManager.undo(m_engine);
         }
     });
 }

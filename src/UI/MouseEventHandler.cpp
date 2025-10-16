@@ -45,12 +45,6 @@ void MouseEventHandler::update(MouseButton button) {
         }
     }
 
-//    if (ImGui::IsMouseClicked(btn)) {
-//        if (m_onClick) {
-//            m_onClick(button, winCursorPos.x, winCursorPos.y);
-//        }
-//    }
-
     if (ImGui::IsMouseDragging(btn)) {
         if (m_dragStates[btn] != DragState::DRGSTARTED && m_dragStates[btn] != DragState::DRGMOVED) {
             m_dragStartPos = winCursorPos;

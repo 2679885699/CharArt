@@ -7,6 +7,7 @@
 
 
 #include <unordered_set>
+#include <memory>
 #include "Entity.h"
 
 class Line : public Entity {
@@ -15,6 +16,10 @@ public:
         : m_drawChar(HORIZONTAL_CHAR), m_x1(x1), m_y1(y1), m_x2(x2), m_y2(y2) {
         chooseDrawChar();
         precomputePoints();
+    }
+
+    [[nodiscard]] std::unique_ptr<Entity> clone() const override {
+        return std::make_unique<Line>(m_x1, m_y1, m_x2, m_y2);
     }
 
     void draw(ASCIICanvas& canvas) override;

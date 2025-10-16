@@ -106,4 +106,17 @@ std::vector<BoundingBox> CharArtEngine::mergeDirtyAreas() const {
     return mergedAreas;
 }
 
+void CharArtEngine::restoreSnapshot(std::unique_ptr<Snapshot> snapshot) {
+    if (!snapshot) return;
+    m_entities.clear();
+    for (const auto& entity : snapshot->entities()) {
+        m_entities.push_back(entity->clone());
+    }
+    m_canvas.clear();
+    for (const auto& entity : m_entities) {
+        entity->draw(m_canvas);
+    }
+    m_dirtyAreas.clear();
+}
+
 

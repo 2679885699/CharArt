@@ -42,6 +42,8 @@ class Entity {
 public:
     virtual ~Entity() = default;
 
+    [[nodiscard]] virtual std::unique_ptr<Entity> clone() const = 0;
+
     virtual void draw(ASCIICanvas& canvas) = 0;
 
     virtual void drawClipped(ASCIICanvas& canvas, const BoundingBox& area) = 0;

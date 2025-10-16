@@ -6,12 +6,17 @@
 #define RECTANGLE_H
 
 
+#include <memory>
 #include "Entity.h"
 
 class Rectangle : public Entity {
 public:
     Rectangle(int x, int y, int width, int height)
         : m_x(x), m_y(y), m_width(width), m_height(height) {}
+
+    [[nodiscard]] std::unique_ptr<Entity> clone() const override {
+        return std::make_unique<Rectangle>(m_x, m_y, m_width, m_height);
+    }
 
     void draw(ASCIICanvas& canvas) override;
 

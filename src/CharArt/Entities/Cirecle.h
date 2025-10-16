@@ -7,6 +7,7 @@
 
 
 #include <unordered_set>
+#include <memory>
 #include "Entity.h"
 
 class Circle : public Entity {
@@ -14,6 +15,10 @@ public:
     Circle(int centerX, int centerY, int radius)
         : m_centerX(centerX), m_centerY(centerY), m_radius(radius) {
         precomputePoints();
+    }
+
+    [[nodiscard]] std::unique_ptr<Entity> clone() const override {
+        return std::make_unique<Circle>(m_centerX, m_centerY, m_radius);
     }
 
     void draw(ASCIICanvas& canvas) override;

@@ -10,6 +10,7 @@
 #include "CharArtEngine.h"
 #include "MouseEventHandler.h"
 #include "FileOperators.h"
+#include "SnapshotManager.h"
 
 class CanvasWidget {
 public:
@@ -39,6 +40,7 @@ private:
     float m_charSize{};
 
     CharArtEngine m_engine{80, 24};
+    SnapshotManager m_snapshotManager;
     MouseEventHandler m_mouseEventHandler;
     EntityType m_selectedEntityType{EntityType::None};
     Entity* m_selectedEntity{nullptr};
