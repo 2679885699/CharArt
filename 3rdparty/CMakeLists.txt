@@ -10,6 +10,7 @@ FILE(GLOB IMGUI_SOURCES
     "imgui/*.cpp"
     "imgui/backends/imgui_impl_glfw.cpp"
     "imgui/backends/imgui_impl_opengl3.cpp"
+    "imgui/misc/cpp/imgui_stdlib.cpp"
 )
 add_library(imgui STATIC ${IMGUI_SOURCES})
 target_link_libraries(imgui PRIVATE OpenGL::GL glfw)
