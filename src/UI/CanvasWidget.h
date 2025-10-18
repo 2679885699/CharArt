@@ -20,8 +20,13 @@ public:
 
     void setEntityType(EntityType type) { m_selectedEntityType = type; }
 
-    [[nodiscard]] bool saveToClipboard() const {
-        return ::saveToClipboard(m_engine.content());
+    [[nodiscard]] bool saveToClipboard() {
+        m_engine.deselectAll();
+        m_engine.update();
+        int res = ::saveToClipboard(m_engine.content());
+        m_engine.select(m_selectedEntity);
+        m_engine.update();
+        return res;
     }
 
     [[nodiscard]] bool saveToPng(const std::string& path) const {

@@ -42,6 +42,12 @@ public:
 
     Entity* select(int x, int y);
 
+    void select(Entity* entity) {
+        if (!entity) return;
+        entity->select(true);
+        m_dirtyAreas.push_back(entity->boundingBox());
+    }
+
     void deselectAll();
 
     void update();

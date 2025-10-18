@@ -2,6 +2,7 @@
 // Created by 26798 on 2025/9/27.
 //
 
+#include <ranges>
 #include "CharArtEngine.h"
 
 void CharArtEngine::resize(int newWidth, int newHeight) {
@@ -40,12 +41,11 @@ int CharArtEngine::resizeEntity(Entity* entity, int controlPointIndex, int newCo
 }
 
 Entity *CharArtEngine::select(int x, int y) {
-    for (auto it = m_entities.rbegin(); it != m_entities.rend(); ++it) {
-        Entity* entity = it->get();
+    for (auto& entity : std::ranges::reverse_view(m_entities)) {
         if (entity->contain(x, y) != PointType::NotContain) {
             entity->select(true);
             m_dirtyAreas.push_back(entity->boundingBox());
-            return entity;
+            return entity.get();
         }
     }
     return nullptr;
