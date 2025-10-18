@@ -13,6 +13,13 @@ MainWidget::MainWidget() {
     (void) m_toolGroup.addButton("Rectangle", buttonSize, [this]() { m_canvasWidget.setEntityType(EntityType::Rectangle); });
     (void) m_toolGroup.addButton("Circle", buttonSize, [this]() { m_canvasWidget.setEntityType(EntityType::Circle); });
     m_toolGroup.checkButton(0);
+    m_savePngFileDialog.setOnConfirmCallback([this](const std::string& path) {
+        if (m_canvasWidget.saveToPng(path)) {
+            std::cout << "Saved as image successfully." << std::endl;
+        } else {
+            std::cout << "Failed to save as image." << std::endl;
+        }
+    });
 }
 
 void MainWidget::render() {
@@ -35,11 +42,7 @@ void MainWidget::render() {
         }
     }
     if (ImGui::Button("Save as image", ImVec2(310, 0))) {
-        if (m_canvasWidget.saveToPng("chart_art.png")) {
-            std::cout << "Saved as image successfully." << std::endl;
-        } else {
-            std::cout << "Failed to save as image." << std::endl;
-        }
+        m_savePngFileDialog.open();
     }
     ImGui::Separator();
     m_toolGroup.render();
@@ -51,4 +54,6 @@ void MainWidget::render() {
     m_canvasWidget.render();
 
     ImGui::End();
+
+    m_savePngFileDialog.render();
 }

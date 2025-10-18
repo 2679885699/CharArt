@@ -19,3 +19,7 @@ target_include_directories(imgui PUBLIC imgui)
 # gtest
 set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 add_subdirectory(googletest)
+
+# stb
+add_library(stb INTERFACE)
+target_include_directories(stb INTERFACE stb)

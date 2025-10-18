@@ -10,7 +10,7 @@
 #include "Cirecle.h"
 
 CanvasWidget::CanvasWidget() {
-    ImGui::GetIO().Fonts->AddFontFromFileTTF("../res/fonts/consola.ttf");
+    ImGui::GetIO().Fonts->AddFontFromFileTTF(FONT_PATH, FONT_SIZE);
 
     m_mouseEventHandler.setOnDragStart([&](MouseButton button, int x, int y) {
         if (button == MouseButton::LEFT) {
@@ -103,13 +103,13 @@ void CanvasWidget::render() {
 
     m_mouseEventHandler.update();
 
-    drawGrid();
+    renderGrid();
 
     ImVec2 pos(ImGui::GetCursorScreenPos());
     pos.x += m_charOffset.x;
     pos.y += m_charOffset.y;
     for (const auto& line : m_engine.buffer()) {
-        drawText(pos, line.c_str());
+        renderText(pos, line.c_str());
         pos.y += static_cast<float>(m_charSize);
     }
 
@@ -117,7 +117,38 @@ void CanvasWidget::render() {
     ImGui::PopStyleVar();
 }
 
-void CanvasWidget::drawGrid() const {
+bool CanvasWidget::saveToClipboard() {
+    m_engine.deselectAll();
+    m_engine.update();
+    int res = FileOperators::saveToClipboard(m_engine.content());
+    m_engine.select(m_selectedEntity);
+    m_engine.update();
+    return res;
+}
+
+bool CanvasWidget::saveToPng(const std::string &path) {
+    m_engine.deselectAll();
+    m_engine.update();
+    FileOperators::ImageConfig imageConfig{
+        .fontConfig = {
+            .fontPath = FONT_PATH,
+            .fontSize = FONT_SIZE
+        },
+        .illegalCharWidth = static_cast<int>(m_charSize),
+        .marginX = static_cast<int>(m_charOffset.x),
+        .marginY = 0,
+        .paddingX = static_cast<int>(m_charOffset.x * 2.f),
+        .paddingY = 0,
+        .bgColor = {255, 255, 255},
+        .fgColor = {0, 0, 0}
+    };
+    int res = FileOperators::saveToPng(path, m_engine.content(), imageConfig);
+    m_engine.select(m_selectedEntity);
+    m_engine.update();
+    return res;
+}
+
+void CanvasWidget::renderGrid() const {
     ImGuiWindow* window = ImGui::GetCurrentWindow();
     if (window->SkipItems)
         return;
@@ -143,7 +174,7 @@ void CanvasWidget::drawGrid() const {
     }
 }
 
-void CanvasWidget::drawText(const ImVec2& pos, const char* text) const {
+void CanvasWidget::renderText(const ImVec2& pos, const char* text) const {
     ImGuiWindow* window = ImGui::GetCurrentWindow();
     if (window->SkipItems)
         return;

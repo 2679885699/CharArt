@@ -20,27 +20,21 @@ public:
 
     void setEntityType(EntityType type) { m_selectedEntityType = type; }
 
-    [[nodiscard]] bool saveToClipboard() {
-        m_engine.deselectAll();
-        m_engine.update();
-        int res = ::saveToClipboard(m_engine.content());
-        m_engine.select(m_selectedEntity);
-        m_engine.update();
-        return res;
-    }
+    [[nodiscard]] bool saveToClipboard();
 
-    [[nodiscard]] bool saveToPng(const std::string& path) const {
-        return ::saveToPng(path, m_engine.content());
-    }
+    [[nodiscard]] bool saveToPng(const std::string& path);
 
 private:
-    void drawGrid() const;
+    void renderGrid() const;
 
-    void drawText(const ImVec2& pos, const char* text) const;
+    void renderText(const ImVec2& pos, const char* text) const;
 
     std::unique_ptr<Entity> createEntity(int x1, int y1, int x2, int y2);
 
 private:
+    static constexpr char FONT_PATH[] = "../res/fonts/consola.ttf";
+    static constexpr float FONT_SIZE = 16.0f;
+
     ImVec2 m_charOffset{};
     float m_charSize{};
 
