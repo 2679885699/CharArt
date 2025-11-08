@@ -19,7 +19,12 @@ public:
 private:
     CheckButtonGroup m_toolGroup;
     CanvasWidget m_canvasWidget;
-    FileDialog m_savePngFileDialog{"Save As PNG", ImVec2(600, 400), false, "PNG Image (*.png)|*.png"};
+    FileDialog m_saveImageFileDialog{
+        "Save As Image",
+        ImVec2(600, 400),
+        false,
+        "Image (*.png)|*.png|(*.PNG)|*.PNG|(*.bmp)|*.bmp|(*.BMP)|*.BMP|(*.jpg)|*.jpg|(*.JPG)|*.JPG|(*.jpeg)|*.jpeg|(*.JPEG)|*.JPEG"
+    };
 };
 
 

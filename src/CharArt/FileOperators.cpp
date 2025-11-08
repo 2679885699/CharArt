@@ -105,7 +105,7 @@ bool FileOperators::saveToClipboard(const std::vector<std::string>& content) {
 #endif
 }
 
-bool FileOperators::saveToPng(const std::string& path, const std::vector<std::string>& content, const ImageConfig& imageConfig) {
+bool FileOperators::saveToImage(const std::string& path, const std::vector<std::string>& content, const ImageConfig& imageConfig) {
     static constexpr int SCALE_FACTOR = 4;
 
     auto [fontConfig, illegalCharWidth, marginX, marginY, paddingX, paddingY, bgColor, fgColor] = imageConfig;
@@ -224,8 +224,15 @@ bool FileOperators::saveToPng(const std::string& path, const std::vector<std::st
     stbir_resize_uint8_linear(imgData.data(), imgWidth, imgHeight, 0,
                               resizedImgData.data(), resizedWidth, resizedHeight, 0, STBIR_RGBA);
 
-    // 保存为PNG
-    return stbi_write_png(path.c_str(), resizedWidth, resizedHeight, 4, resizedImgData.data(), resizedWidth * 4) != 0;
+    // 根据文件扩展名保存图片
+    std::string extension = path.substr(path.find_last_of('.') + 1);
+    if (extension == "png" || extension == "PNG") {
+        return stbi_write_png(path.c_str(), resizedWidth, resizedHeight, 4, resizedImgData.data(), resizedWidth * 4) != 0;
+    } else if (extension == "bmp" || extension == "BMP") {
+        return stbi_write_bmp(path.c_str(), resizedWidth, resizedHeight, 4, resizedImgData.data()) != 0;
+    } else if (extension == "jpg" || extension == "jpeg" || extension == "JPG" || extension == "JPEG") {
+        return stbi_write_jpg(path.c_str(), resizedWidth, resizedHeight, 4, resizedImgData.data(), 90) != 0; // 90是质量参数
+    }
 }
 
 std::string FileOperators::joinStrings(const std::vector<std::string>& strings) {

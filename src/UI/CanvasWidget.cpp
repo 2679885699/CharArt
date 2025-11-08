@@ -126,7 +126,7 @@ bool CanvasWidget::saveToClipboard() {
     return res;
 }
 
-bool CanvasWidget::saveToPng(const std::string &path) {
+bool CanvasWidget::saveToImage(const std::string &path) {
     m_engine.deselectAll();
     m_engine.update();
     FileOperators::ImageConfig imageConfig{
@@ -142,7 +142,7 @@ bool CanvasWidget::saveToPng(const std::string &path) {
         .bgColor = {255, 255, 255},
         .fgColor = {0, 0, 0}
     };
-    int res = FileOperators::saveToPng(path, m_engine.content(), imageConfig);
+    int res = FileOperators::saveToImage(path, m_engine.content(), imageConfig);
     m_engine.select(m_selectedEntity);
     m_engine.update();
     return res;

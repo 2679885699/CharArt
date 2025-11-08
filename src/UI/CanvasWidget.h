@@ -22,7 +22,7 @@ public:
 
     [[nodiscard]] bool saveToClipboard();
 
-    [[nodiscard]] bool saveToPng(const std::string& path);
+    [[nodiscard]] bool saveToImage(const std::string& path);
 
 private:
     void renderGrid() const;

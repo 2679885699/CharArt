@@ -31,7 +31,7 @@ public:
 
     static bool saveToClipboard(const std::vector<std::string>& content);
 
-    static bool saveToPng(const std::string& path, const std::vector<std::string>& content, const ImageConfig& imageConfig);
+    static bool saveToImage(const std::string& path, const std::vector<std::string>& content, const ImageConfig& imageConfig);
 
 private:
     static std::string joinStrings(const std::vector<std::string>& strings);
