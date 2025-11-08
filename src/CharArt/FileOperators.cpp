@@ -232,6 +232,9 @@ bool FileOperators::saveToImage(const std::string& path, const std::vector<std::
         return stbi_write_bmp(path.c_str(), resizedWidth, resizedHeight, 4, resizedImgData.data()) != 0;
     } else if (extension == "jpg" || extension == "jpeg" || extension == "JPG" || extension == "JPEG") {
         return stbi_write_jpg(path.c_str(), resizedWidth, resizedHeight, 4, resizedImgData.data(), 90) != 0; // 90是质量参数
+    } else {
+        // 不支持的格式
+        return false;
     }
 }
 
