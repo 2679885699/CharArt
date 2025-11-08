@@ -18,10 +18,15 @@ void CharArtEngine::addEntity(std::unique_ptr<Entity> entity) {
 
 void CharArtEngine::removeEntity(Entity *entity) {
     if (!entity) return;
+    for (auto& e : m_entities) {
+        if (e.get() == entity) {
+            m_dirtyAreas.push_back(e->boundingBox());
+            break;
+        }
+    }
     m_entities.remove_if([entity](const std::unique_ptr<Entity>& e) {
         return e.get() == entity;
     });
-    m_dirtyAreas.push_back(entity->boundingBox());
 }
 
 void CharArtEngine::moveEntity(Entity* entity, int deltaX, int deltaY) {
